@@ -1,0 +1,135 @@
+defaults:
+  - _self_
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+hydra:
+  output_subdir: null
+  run:
+    dir: .
+
+method: "ar_jepa"
+
+name: "s2-jepa-cifar100-resnet18"
+backbone:
+  name: "resnet18"
+
+method_kwargs:
+  target_distribution: "rectified_lp_distribution"
+  lp_norm_parameter: 1.0
+  proj_hidden_dim: 512
+  proj_output_dim: 512
+  invariance_loss_weight: 25.0
+  rdm_reg_loss_weight: 250
+  projector_type: "rectified_mlp"
+  num_projections: 8192
+  projection_vectors_type: "random"
+  add_projector_classifier: true
+  mean_shift_value: 0.0
+  mode_of_sigma: "sigma_GN"
+  logging_interval: 50
+  s2jepa:
+    warmup_epochs: 10
+    mu_min: -2.5
+    update_interval: 1
+    pacing:
+      step: 0.025
+      fast_step: 0.05
+      slope_window: 5
+      fast_slope: -0.02
+      spike_multiplier: 2.0
+      spike_window: 10
+    curvature:
+      power_iterations: 5
+      batch_size: 64
+      batch_seed: 0
+    magnitude:
+      enabled: true
+      max_scale: 10.0
+      density_ema_window: 5
+      ramp_step: 1.05
+      ramp_max: 6.0
+      ramp_slope_window: 5
+      ramp_slope_max: 0.0
+      min_delivery: 0.9
+    eligibility:
+      enabled: true
+      min_saturated_share: 0.95
+      decision_epoch: 18
+      delivery_epochs: [11, 14]
+      max_delivery: 0.948
+      movement_slope_epochs: [8, 18]
+      max_movement_slope: -0.005
+
+data:
+  dataset: "cifar100"
+  train_path: "./data/cifar100"
+  val_path: "./data/cifar100"
+  format: "image_folder"
+  num_workers: 4
+
+augmentations:
+  - rrc:
+      enabled: true
+      crop_min_scale: 0.2
+      crop_max_scale: 1.0
+    color_jitter:
+      enabled: true
+      brightness: 0.4
+      contrast: 0.4
+      saturation: 0.2
+      hue: 0.1
+      prob: 0.8
+    grayscale:
+      enabled: true
+      prob: 0.2
+    gaussian_blur:
+      enabled: false
+      prob: 0.0
+    solarization:
+      enabled: true
+      prob: 0.1
+    equalization:
+      enabled: false
+      prob: 0.0
+    horizontal_flip:
+      enabled: true
+      prob: 0.5
+    crop_size: 32
+    num_crops: 2
+
+optimizer:
+  name: "lars"
+  batch_size: 256
+  lr: 0.03
+  classifier_lr: 0.01
+  weight_decay: 1e-4
+  kwargs:
+    clip_lr: true
+    eta: 0.02
+    exclude_bias_n_norm: true
+
+scheduler:
+  name: "warmup_cosine"
+
+checkpoint:
+  enabled: true
+  dir: "checkpoints"
+  frequency: 1
+
+auto_resume:
+  enabled: false
+
+wandb:
+  enabled: false
+  entity: null
+  project: "s2-jepa"
+  offline: false
+
+seed: 5
+max_epochs: 100
+devices: [0]
+sync_batchnorm: true
+accelerator: "gpu"
+strategy: "ddp"
+precision: "16-mixed"
