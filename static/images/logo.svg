@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="S2-JEPA logo: a sparse grid of dots">
+  <g fill="none" stroke="#c6cfdb" stroke-width="2.5">
+    <circle cx="36" cy="15" r="6"/><circle cx="57" cy="15" r="6"/><circle cx="78" cy="15" r="6"/>
+    <circle cx="15" cy="36" r="6"/><circle cx="36" cy="36" r="6"/><circle cx="57" cy="36" r="6"/>
+    <circle cx="15" cy="57" r="6"/><circle cx="57" cy="57" r="6"/><circle cx="78" cy="57" r="6"/>
+    <circle cx="15" cy="78" r="6"/><circle cx="36" cy="78" r="6"/><circle cx="57" cy="78" r="6"/><circle cx="78" cy="78" r="6"/>
+  </g>
+  <g fill="#007D65">
+    <circle cx="15" cy="15" r="8"/>
+    <circle cx="78" cy="36" r="8"/>
+    <circle cx="36" cy="57" r="8"/>
+  </g>
+</svg>
