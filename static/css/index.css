@@ -471,6 +471,7 @@ a { color: var(--blue); }
 .retrieval-grid .compact-table-wrap { width: 100%; }
 .storage-block { max-width: 1060px; margin: 4rem auto 0; }
 .storage-block h3 { margin: 0 0 1.2rem; text-align: center; font-size: 1.18rem; font-weight: 750; }
+#search-cost .table-note { max-width: 760px; margin-inline: auto; padding-top: 0.65rem; }
 
 .footer-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem 1.75rem; margin-bottom: 1.1rem; }
 .footer-logos img { display: block; height: 54px; width: auto; }

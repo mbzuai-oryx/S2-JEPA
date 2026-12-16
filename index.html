@@ -202,7 +202,7 @@
     <section class="section explainer-section" id="video">
       <div class="container is-widescreen">
         <div class="explainer-video">
-          <video src="static/videos/s2jepa_explainer.mp4" poster="static/images/video-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Animated overview of S2-JEPA: sparse representations, the sparsity cliff and its two optimization costs, the two feedback controllers, and the main results"></video>
+          <video src="static/videos/s2jepa_explainer.mp4" poster="static/images/video-poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="Animated overview of S2-JEPA: sparse representations, the sparsity cliff and its two optimization costs, the two feedback controllers, the main results, ImageNet-1K results and search speed at scale"></video>
         </div>
         <p class="lead has-text-centered">In a sparse representation, most coordinates are exactly zero, which makes it compact to store, fast to search, and easier to interpret. At extreme sparsity, joint-embedding models lose much of their accuracy. We show that this loss is largely an optimization cost, and S²-JEPA recovers it by adapting sparsification and update magnitude to signals measured during training.</p>
       </div>
@@ -214,7 +214,7 @@
         <h2 class="title is-3 has-text-centered">Abstract</h2>
         <div class="content abstract-text">
           <p>Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity. We show that much of this degradation is an optimization cost rather than a limit of the sparse code, as aggressive sparsity shrinks gradients and limits early formation of informative features.</p>
-          <p>We therefore introduce S²-JEPA, a self-sparsifying JEPA that paces sparsification from loss curvature and corrects optimization strength from code density, adapting both throughout learning without labels or reference runs. At about 96% sparsity, reference-free S²-JEPA improves frozen encoder and sparse projector accuracy over fixed-sparse training by up to <strong>14.4</strong> and <strong>14.5 points</strong>, and exceeds its non-sparse counterpart on CIFAR-100 and STL-10, while retaining <strong>97.2%</strong> of non-sparse accuracy on ImageNet-100. Its gains over fixed-sparse training hold across ResNet and ViT backbones and four optimizers. Pretrained on CIFAR-100, S²-JEPA improves mean transfer accuracy across five datasets by <strong>8.7 points</strong> over fixed-sparse training, matching non-sparse transfer, and outperforms dense JEPA codes in nearest-neighbor retrieval with <strong>12&times; less storage</strong>.</p>
+          <p>We therefore introduce S²-JEPA, a self-sparsifying JEPA that paces sparsification from loss curvature and corrects optimization strength from code density, adapting both throughout learning without labels or reference runs. At about 96% sparsity, reference-free S²-JEPA improves frozen encoder and sparse projector accuracy over fixed-sparse training by up to <strong>14.4</strong> and <strong>14.5 points</strong>, and exceeds its dense counterpart on CIFAR-100 and STL-10, while retaining <strong>97.2%</strong> of its accuracy on ImageNet-100. On ImageNet-1K, it improves encoder accuracy by <strong>10.0 points</strong> over fixed-sparse training at the same 95% sparsity, with gains consistent across ResNet and ViT backbones and four optimizers. Pretrained on CIFAR-100, S²-JEPA improves mean transfer accuracy across five datasets by <strong>8.7 points</strong> over fixed-sparse training, matches dense transfer accuracy, and outperforms dense JEPA codes in nearest-neighbor retrieval while using <strong>12&times; less storage</strong>. On the full ImageNet-1K gallery, its codes enable <strong>11.4&times; faster</strong> exact search on CPU and <strong>3.1&times; faster</strong> on GPU, with a <strong>10&times; smaller index</strong>.</p>
         </div>
       </div>
     </section>
@@ -322,9 +322,9 @@
 
         <div class="headline-strip">
           <div><strong>+14.4</strong><span>encoder points over fixed sparse training on CIFAR-100</span></div>
-          <div><strong>+1.7</strong><span>encoder points above the dense target on CIFAR-100</span></div>
+          <div><strong>+10.0</strong><span>encoder points over fixed sparse training on ImageNet-1K</span></div>
           <div><strong>+8.7</strong><span>mean transfer points on five new datasets</span></div>
-          <div><strong>12&times;</strong><span>less storage than dense JEPA codes, with better retrieval</span></div>
+          <div><strong>11.4&times;</strong><span>faster exact search over 1.28M ImageNet-1K images</span></div>
         </div>
 
         <div class="result-block" id="main-results">
@@ -361,10 +361,29 @@
           <p class="table-note">The reference-free encoder is 1.7 points above the dense target on CIFAR-100. On ImageNet-100 it keeps 97.2% of dense encoder accuracy and has the best projector accuracy of any sparse method. Curvature pacing stays within 0.7 encoder points of pacing with a labelled probe on both datasets.</p>
         </div>
 
+        <div class="result-block" id="imagenet1k-results">
+          <h3>ImageNet-1K with ResNet-50</h3>
+          <p class="result-intro">Frozen linear-probe accuracy (%) after 100 epochs, encoder accuracy with 1% and 10% of the labels, and mean transfer accuracy over six datasets. S²-JEPA is reference-free and uses the same constants as in every other setting. Mean and standard deviation over three runs.</p>
+          <div class="table-scroll" role="region" aria-label="Scrollable ImageNet-1K results table" tabindex="0">
+            <table class="paper-table">
+              <thead>
+                <tr><th>Method</th><th>Sparsity</th><th class="col-gap">Encoder</th><th>Projector</th><th class="col-gap">Encoder, 1% labels</th><th>Encoder, 10% labels</th><th class="col-gap">Transfer (mean of 6)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Rectified LpJEPA, $\mu=0$ (default)</td><td>20.13<span class="sd">±0.60</span></td><td class="col-gap">63.62<span class="sd">±0.26</span></td><td>38.85<span class="sd">±0.23</span></td><td class="col-gap">38.64<span class="sd">±0.21</span></td><td>54.51<span class="sd">±0.16</span></td><td class="col-gap">76.90</td></tr>
+                <tr><td>Rectified LpJEPA, $\mu=-2.5$</td><td>95.20<span class="sd">±0.09</span></td><td class="col-gap">52.35<span class="sd">±0.46</span></td><td>28.15<span class="sd">±0.41</span></td><td class="col-gap">25.12<span class="sd">±0.29</span></td><td>43.42<span class="sd">±0.26</span></td><td class="col-gap">68.29</td></tr>
+                <tr class="ours-row best-row"><td>S²-JEPA, reference-free</td><td>94.97<span class="sd">±0.16</span></td><td class="col-gap">62.35<span class="sd">±0.24</span></td><td>36.74<span class="sd">±0.23</span></td><td class="col-gap">38.39<span class="sd">±0.22</span></td><td>53.45<span class="sd">±0.22</span></td><td class="col-gap">76.58</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">At 95% sparsity, S²-JEPA improves encoder accuracy from 52.35 to 62.35 over the fixed target and raises projector accuracy by 8.6 points. This recovers nearly 90% of the encoder accuracy lost to sparsity, leaving it 1.3 points below the default target, whose codes are only 20% sparse. The gains also hold with fewer labels and on transfer: with 1% of the labels, S²-JEPA improves over the fixed target by 13.3 points and nearly matches the default target (38.39 vs. 38.64).</p>
+        </div>
+
         <div class="result-tabs" id="results-tabs" data-tabs="results">
           <div class="tab-list" role="tablist" aria-label="More results">
             <button class="tab-button" id="results-settings-tab" type="button" role="tab" aria-selected="true" aria-controls="results-settings-panel" tabindex="0" data-tab-group="results">Generalization</button>
             <button class="tab-button" id="results-ablations-tab" type="button" role="tab" aria-selected="false" aria-controls="results-ablations-panel" tabindex="-1" data-tab-group="results">Ablations</button>
+            <button class="tab-button" id="results-signals-tab" type="button" role="tab" aria-selected="false" aria-controls="results-signals-panel" tabindex="-1" data-tab-group="results">Pacing signal</button>
             <button class="tab-button" id="results-transfer-tab" type="button" role="tab" aria-selected="false" aria-controls="results-transfer-panel" tabindex="-1" data-tab-group="results">Transfer</button>
             <button class="tab-button" id="results-long-tab" type="button" role="tab" aria-selected="false" aria-controls="results-long-panel" tabindex="-1" data-tab-group="results">Longer training</button>
           </div>
@@ -398,6 +417,31 @@
                 </table>
               </div>
               <p class="table-note">The two controllers are complementary. Sparsity pacing alone recovers 9.4 encoder points on CIFAR-100 and 5.7 on STL-10, and magnitude correction adds a further 5.0 and 3.8 points. On ImageNet-100 the second eligibility check disables the correction; keeping it always on leaves encoder accuracy nearly unchanged but lowers projector accuracy by 3.1 points.</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="results-signals-panel" role="tabpanel" aria-labelledby="results-signals-tab" hidden>
+            <div class="result-block">
+              <h3>Choice of pacing signal</h3>
+              <p class="result-intro">Sparsity and frozen accuracy (%) when curvature is replaced in sparsity pacing by another signal or by a linear schedule (epochs 10–70), with magnitude correction and both eligibility checks unchanged. Mean and standard deviation over three runs.</p>
+              <div class="table-scroll" role="region" aria-label="Scrollable pacing-signal table" tabindex="0">
+                <table class="paper-table">
+                  <thead>
+                    <tr><th rowspan="2">Pacing signal</th><th colspan="3" class="col-gap">CIFAR-100 / ResNet-18</th><th colspan="3" class="col-gap">ImageNet-100 / ResNet-50</th></tr>
+                    <tr><th class="col-gap">Sparsity</th><th>Encoder</th><th>Projector</th><th class="col-gap">Sparsity</th><th>Encoder</th><th>Projector</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Fixed $\mu=-2.5$</td><td class="col-gap">95.49<span class="sd">±0.04</span></td><td>44.56<span class="sd">±0.76</span></td><td>32.28<span class="sd">±0.30</span></td><td class="col-gap">95.62<span class="sd">±0.20</span></td><td>70.98<span class="sd">±0.17</span></td><td>61.80<span class="sd">±0.10</span></td></tr>
+                    <tr><td>Training loss</td><td class="col-gap">94.83<span class="sd">±0.18</span></td><td>55.95<span class="sd">±0.34</span></td><td>44.37<span class="sd">±0.27</span></td><td class="col-gap">94.82<span class="sd">±0.11</span></td><td>72.43<span class="sd">±0.28</span></td><td>63.53<span class="sd">±0.34</span></td></tr>
+                    <tr><td>Gradient norm</td><td class="col-gap">95.12<span class="sd">±0.09</span></td><td>57.13<span class="sd">±0.32</span></td><td>45.26<span class="sd">±0.22</span></td><td class="col-gap">94.75<span class="sd">±0.13</span></td><td>72.88<span class="sd">±0.81</span></td><td>64.80<span class="sd">±0.39</span></td></tr>
+                    <tr><td>Update path ($\alpha$)</td><td class="col-gap">94.79<span class="sd">±0.28</span></td><td>56.92<span class="sd">±0.23</span></td><td>44.43<span class="sd">±0.10</span></td><td class="col-gap" colspan="3"><em>not run</em></td></tr>
+                    <tr><td>Representation stability</td><td class="col-gap">95.03<span class="sd">±0.12</span></td><td>56.64<span class="sd">±0.26</span></td><td>44.52<span class="sd">±0.19</span></td><td class="col-gap" colspan="3"><em>not run</em></td></tr>
+                    <tr><td>Linear schedule*</td><td class="col-gap">96.94<span class="sd">±0.07</span></td><td>58.73<span class="sd">±0.38</span></td><td>46.42<span class="sd">±0.33</span></td><td class="col-gap">94.88<span class="sd">±0.13</span></td><td>72.97<span class="sd">±0.22</span></td><td>63.98<span class="sd">±0.19</span></td></tr>
+                    <tr class="ours-row best-row"><td>Curvature (S²-JEPA)</td><td class="col-gap">95.91<span class="sd">±0.02</span></td><td>58.97<span class="sd">±0.31</span></td><td>46.73<span class="sd">±0.35</span></td><td class="col-gap">95.26<span class="sd">±0.39</span></td><td>74.73<span class="sd">±0.86</span></td><td>66.04<span class="sd">±0.38</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">All signals outperform the fixed target, but curvature gives the highest encoder and projector accuracy on both datasets. Training loss and gradient norm decrease as codes become sparser, so the controller increases sparsity before the model has adapted: loss-based pacing reaches $\mu=-2.4$ by epoch 58, compared with $-1.5$ using curvature. A linear schedule that follows S²-JEPA's CIFAR-100 path matches it there, but increases sparsity too quickly on ImageNet-100. *On CIFAR-100, the checks keep magnitude correction on, so this run equals the linear schedule with correction always on.</p>
             </div>
           </div>
 
@@ -461,7 +505,7 @@
     <section class="section section-soft" id="retrieval">
       <div class="container is-widescreen">
         <p class="section-kicker">Retrieval and storage</p>
-        <h2 class="title is-3 has-text-centered">Stronger retrieval with compact codes</h2>
+        <h2 class="title is-3 has-text-centered">Stronger and faster retrieval with compact codes</h2>
         <p class="section-intro">We evaluate the projector codes directly with nearest-neighbor retrieval. All S²-JEPA variants outperform the dense JEPA baselines while using only about 20 of 512 coordinates per image.</p>
 
         <div class="retrieval-grid">
@@ -488,6 +532,27 @@
             </div>
             <p class="table-note">At a similar code size, PCA loses about 4.7 kNN@10 points, while int8 quantization retains accuracy but uses about 6&times; more storage. The reference-free code improves kNN@10 by 2.3 points over the strongest dense model with 12&times; less storage.</p>
           </div>
+        </div>
+
+        <div class="storage-block" id="search-cost">
+          <h3>Exact search over 1.28M ImageNet-1K images</h3>
+          <div class="table-scroll compact-table-wrap" role="region" aria-label="Scrollable search-cost table" tabindex="0">
+            <table class="paper-table compact-table">
+              <thead><tr><th>Cost</th><th>Dense</th><th>S²-JEPA</th><th>Gain</th></tr></thead>
+              <tbody>
+                <tr><td>Index memory &darr;</td><td>5.25 GB</td><td>0.52 GB</td><td><strong>10.0&times;</strong></td></tr>
+                <tr><td>Multiply-adds per query &darr;</td><td>2.6&times;10<sup>9</sup></td><td>4.5&times;10<sup>6</sup></td><td><strong>581&times;</strong></td></tr>
+                <tr><td>CPU latency per query &darr;</td><td>85.7 ms</td><td>7.5 ms</td><td><strong>11.4&times;</strong></td></tr>
+                <tr><td>CPU throughput &uarr;</td><td>11.7 q/s</td><td>133 q/s</td><td><strong>11.4&times;</strong></td></tr>
+                <tr><td>GPU latency per query &darr;</td><td>2.20 ms</td><td>0.71 ms</td><td><strong>3.1&times;</strong></td></tr>
+                <tr><td>Linear head, CPU &darr;</td><td>110 &micro;s</td><td>31 &micro;s</td><td><strong>3.6&times;</strong></td></tr>
+                <tr class="table-group"><th>Gain vs. gallery size</th><th>10k</th><th>126k</th><th>1.28M</th></tr>
+                <tr><td>CPU</td><td>3.1&times;</td><td>8.3&times;</td><td><strong>11.4&times;</strong></td></tr>
+                <tr><td>GPU</td><td>&ndash;</td><td>1.5&times;</td><td><strong>3.1&times;</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">The same S²-JEPA codes are stored densely (fp16) or sparsely, so both indexes return the same neighbors. Dense search uses 16 CPU threads and sparse search one; latencies are medians over 200 queries on one H200 node. The speed-up grows with gallery size, so sparse codes are most useful for large collections.</p>
         </div>
 
         <div class="storage-block">
