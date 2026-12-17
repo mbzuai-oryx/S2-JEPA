@@ -97,6 +97,7 @@ a { color: var(--blue); }
   transition: transform 160ms ease, background 160ms ease;
 }
 .publication-links .button:hover { background: var(--blue); transform: translateY(-1px); }
+.publication-links .is-pending, .publication-links .is-pending:hover { opacity: 0.55; background: rgba(23, 33, 56, 0.96); cursor: default; transform: none; }
 .model-icon { font-size: 1rem; }
 
 .teaser-section { padding-top: 2.75rem; }
