@@ -4,7 +4,7 @@
 
 <h1 align="center">Self-Sparsifying Representations in<br>Joint-Embedding Predictive Architectures</h1>
 
-<p align="center"><b>S<sup>2</sup>-JEPA</b></p>
+<p align="center"><b>S<sup>2</sup>-JEPA: Self-Sparsifying JEPA</b> · ICLR 2027</p>
 
 <div align="center">
 
@@ -250,6 +250,20 @@ The release checks do not download data or start training:
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+## ✏️ Citation
+
+If you find S<sup>2</sup>-JEPA useful, please cite:
+
+```bibtex
+@inproceedings{venkatraman2027s2jepa,
+  title     = {Self-Sparsifying Representations in Joint-Embedding Predictive Architectures},
+  author    = {Venkatraman, Shravan and Shaker, Abdelrahman M and Anwer, Rao Muhammad and
+               Khan, Salman and Khan, Fahad Shahbaz},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
 ```
 
 ## 🙏 Acknowledgements
