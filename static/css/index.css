@@ -318,6 +318,44 @@ a { color: var(--blue); }
 .tab-button:focus-visible { outline: 3px solid rgba(0, 125, 101, 0.24); outline-offset: 3px; }
 .tab-panel[hidden] { display: none; }
 
+/* Automatic tab loop. While it runs, all panels share one grid cell, so the
+   section keeps the height of its tallest panel and the page does not jump. */
+[data-tabs] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(52px, 1fr); align-items: start; }
+[data-tabs] > .tab-list { grid-area: 1 / 2; }
+[data-tabs] > .tab-panel { grid-area: 3 / 1 / auto / -1; min-width: 0; }
+[data-tabs].is-looping > .tab-panel[hidden] { display: block; visibility: hidden; }
+.is-looping .tab-button { position: relative; }
+.is-looping .tab-button[aria-selected="true"] { border-bottom-color: transparent; }
+.is-looping .tab-button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 2px;
+  background: var(--purple);
+  transform-origin: left;
+  animation: tab-progress 8s linear both;
+}
+.is-looping.is-held .tab-button::after { animation-play-state: paused !important; }
+@keyframes tab-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tab-loop-button {
+  grid-area: 1 / 3;
+  justify-self: start;
+  width: 36px;
+  height: 36px;
+  margin: 0.35rem 0 0 1rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+.tab-loop-button:hover { color: var(--purple); border-color: var(--purple); }
+.tab-loop-button:focus-visible { outline: 3px solid rgba(0, 125, 101, 0.24); outline-offset: 3px; }
+.tab-loop-button svg { display: block; width: 16px; height: 16px; margin: auto; fill: currentColor; }
+.is-looping .icon-play, [data-tabs]:not(.is-looping) .icon-pause { display: none; }
+
 .results-detail-grid {
   display: grid;
   grid-template-columns: minmax(320px, 0.82fr) minmax(520px, 1.18fr);
@@ -531,6 +569,8 @@ a { color: var(--blue); }
   .equation-block { padding: 1rem 0.75rem; font-size: 0.8rem; }
   .tab-list { width: 100%; }
   .tab-button { flex: 1; padding: 0.65rem 0.6rem; font-size: 0.8rem; }
+  [data-tabs] > .tab-list { grid-column: 1 / -1; margin-bottom: 0.8rem; }
+  .tab-loop-button { grid-area: 2 / 1 / auto / -1; justify-self: center; margin: 0 0 1.2rem; }
   .video-tab-list { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
   .video-tab-list .tab-button { flex: 0 0 auto; }
   .paper-table { font-size: 0.75rem; }
