@@ -215,7 +215,9 @@ a { color: var(--blue); }
 }
 
 .abstract-text { max-width: 880px; margin-inline: auto; color: #334158; font-size: 1.07rem; }
+.abstract-text p { text-align: justify; }
 .abstract-text p:not(:last-child) { margin-bottom: 1rem; }
+@media (max-width: 600px) { .abstract-text p { -webkit-hyphens: auto; hyphens: auto; } }
 
 .method-summary {
   display: grid;
