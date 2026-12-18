@@ -84,8 +84,6 @@ h1 b { color: var(--ours); font-weight: 800; }
 .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.62rem 1.1rem; border: 1px solid var(--line-dark); border-radius: 10px; background: #fff; color: var(--ink); font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: transform 160ms, border-color 160ms, box-shadow 160ms; }
 a.btn:hover { transform: translateY(-2px); border-color: var(--ours); box-shadow: 0 8px 20px rgba(23, 33, 56, 0.1); }
 .btn-main { border-color: var(--ink); background: var(--ink); color: #fff; }
-.btn-soon { border-style: dashed; color: var(--muted); cursor: default; }
-.btn small { padding: 0.05rem 0.4rem; border-radius: 5px; background: var(--soft); font-size: 0.72rem; }
 
 /* sections */
 section { padding: 5.2rem 0; }
