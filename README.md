@@ -10,7 +10,7 @@
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-007D65)](https://openreview.net/pdf?id=xf3A7EBait)
 [![OpenReview](https://img.shields.io/badge/OpenReview-ICLR_2027-8C1B13)](https://openreview.net/forum?id=xf3A7EBait)
-![arXiv](https://img.shields.io/badge/arXiv-coming_soon-B31B1B?logo=arxiv)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.29447-B31B1B?logo=arxiv)](https://arxiv.org/abs/2612.29447)
 [![Project Page](https://img.shields.io/badge/Project-Page-0072B2)](https://mbzuai-oryx.github.io/S2-JEPA/)
 [![Code](https://img.shields.io/badge/Code-GitHub-181717?logo=github)](https://github.com/mbzuai-oryx/S2-JEPA)
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
