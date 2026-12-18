@@ -2,9 +2,9 @@
   <img src="https://i.imgur.com/waxVImv.png" alt="MBZUAI Oryx">
 </p>
 
-<h1 align="center">Self-Sparsifying Representations in<br>Joint-Embedding Predictive Architectures</h1>
+<h1 align="center">S<sup>2</sup>-JEPA: Self-Sparsifying Representations in<br>Joint-Embedding Predictive Architectures</h1>
 
-<p align="center"><b>S<sup>2</sup>-JEPA: Self-Sparsifying JEPA</b> · ICLR 2027</p>
+<p align="center"><b>ICLR 2027</b></p>
 
 <div align="center">
 
@@ -20,15 +20,16 @@
 <p align="center">
   <a href="https://shravfolio.vercel.app">Shravan Venkatraman</a><sup>1</sup>,
   <a href="https://amshaker.github.io/">Abdelrahman M Shaker</a><sup>1</sup>,
-  <a href="https://scholar.google.fi/citations?user=_KlvMVoAAAAJ&hl=en">Rao Muhammad Anwer</a><sup>1</sup>,
-  <a href="https://salman-h-khan.github.io/">Salman Khan</a><sup>1,2</sup>,
-  <a href="https://sites.google.com/view/fahadkhans/home">Fahad Shahbaz Khan</a><sup>1,3</sup>
+  <a href="https://scholar.google.fi/citations?user=_KlvMVoAAAAJ&hl=en">Rao Muhammad Anwer</a><sup>1,2</sup>,
+  <a href="https://salman-h-khan.github.io/">Salman Khan</a><sup>1,3</sup>,
+  <a href="https://sites.google.com/view/fahadkhans/home">Fahad Shahbaz Khan</a><sup>1,4</sup>
 </p>
 
 <p align="center">
   <i><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence ·
-  <sup>2</sup>Australian National University ·
-  <sup>3</sup>Linköping University</i>
+  <sup>2</sup>Aalto University ·
+  <sup>3</sup>Australian National University ·
+  <sup>4</sup>Linköping University</i>
 </p>
 
 ---
@@ -44,7 +45,7 @@
 </p>
 <p align="center"><i>
 A two-minute animated overview of the sparsity cliff, the two feedback
-controllers, and the main results.
+controllers, and the results.
 Click the preview to <a href="assets/s2jepa_explainer.mp4">watch the full video</a>.
 </i></p>
 
@@ -262,7 +263,7 @@ If you find S<sup>2</sup>-JEPA useful, please cite:
 
 ```bibtex
 @inproceedings{venkatraman2027s2jepa,
-  title     = {Self-Sparsifying Representations in Joint-Embedding Predictive Architectures},
+  title     = {{S$^2$-JEPA}: Self-Sparsifying Representations in Joint-Embedding Predictive Architectures},
   author    = {Venkatraman, Shravan and Shaker, Abdelrahman M and Anwer, Rao Muhammad and
                Khan, Salman and Khan, Fahad Shahbaz},
   booktitle = {International Conference on Learning Representations (ICLR)},
